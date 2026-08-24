@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import AppContext from "../Context/Context";
 
 const Navbar = ({ onSelectCategory }) => {
   const getInitialTheme = () => {
@@ -17,6 +18,10 @@ const Navbar = ({ onSelectCategory }) => {
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [showNoProductsMessage, setShowNoProductsMessage] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+
+  // Get cart from context
+  const { cart } = useContext(AppContext);
 
   // 2. Add these new state variables
   const [isNavCollapsed, setIsNavCollapsed] = useState(true);
@@ -24,6 +29,11 @@ const Navbar = ({ onSelectCategory }) => {
 
   const navigate = useNavigate();
   const baseUrl = import.meta.env.VITE_BASE_URL;
+
+  // Update cart count when cart changes
+  useEffect(() => {
+    setCartCount(cart.length);
+  }, [cart]);
 
   useEffect(() => {
     fetchInitialData();
@@ -186,11 +196,15 @@ const Navbar = ({ onSelectCategory }) => {
           <div className="d-flex align-items-center">
             <a
               href="/cart"
-              className="nav-link text-dark me-3"
+              className="nav-link text-dark me-3 position-relative"
               onClick={handleLinkClick}
             >
-              <i className="bi bi-cart me-1"></i>
-              Cart
+              <i className="bi bi-cart"></i>
+              {cartCount > 0 && (
+                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  {cartCount}
+                </span>
+              )}
             </a>
             <form
               className="d-flex"

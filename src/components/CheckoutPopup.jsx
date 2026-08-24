@@ -2,6 +2,9 @@ import axios from 'axios';
 import React, { useState } from 'react';
 import { Modal, Button, Form, Alert, Toast, ToastContainer } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
+import placeholder from "../assets/placeholder.svg";
+
+const FALLBACK_IMAGE = placeholder;
 
 const CheckoutPopup = ({ show, handleClose, cartItems, totalPrice }) => {
   const baseUrl = import.meta.env.VITE_BASE_URL;
@@ -73,10 +76,13 @@ const CheckoutPopup = ({ show, handleClose, cartItems, totalPrice }) => {
               {cartItems.map((item) => (
                 <div key={item.id} className="d-flex mb-3 border-bottom pb-3">
                   <img
-                    src={`${baseUrl}/api/product/${item.id}/image`}
+                    src={item.imageData ? (item.imageData.startsWith('data:') ? item.imageData : `data:image/jpeg;base64,${item.imageData}`) : FALLBACK_IMAGE}
                     alt={item.name}
                     className="me-3 rounded"
-                    style={{ width: '80px', height: '80px', objectFit: 'cover' }}
+                    style={{ width: '80px', height: '80px', objectFit: 'contain', background: '#f8f9fa' }}
+                    onError={(e) => {
+                      e.target.src = FALLBACK_IMAGE;
+                    }}
                   />
                   <div className="flex-grow-1">
                     <h6 className="mb-1">{item.name}</h6>
