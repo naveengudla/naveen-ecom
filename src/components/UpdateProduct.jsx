@@ -35,6 +35,7 @@ const UpdateProduct = () => {
         );
 
         setProduct(response.data);
+        setUpdateProduct(response.data);
 
         console.log(response.data,'update product response')
       
@@ -44,7 +45,7 @@ const UpdateProduct = () => {
         );
        const imageFile = await converUrlToFile(responseImage.data,response.data.imageName)
         setImage(imageFile);     
-        setUpdateProduct(response.data);
+        //setUpdateProduct(response.data);
       } catch (error) {
         console.error("Error fetching product:", error);
       }
